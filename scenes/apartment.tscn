@@ -1,0 +1,99 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/apartment_controller.gd" id="1_ctrl"]
+[ext_resource type="Script" path="res://scripts/world/interactable.gd" id="2_int"]
+[ext_resource type="PackedScene" path="res://assets/models/apartment_hallway_shell.glb" id="3_hall"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="4_plr"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="5_hud"]
+[ext_resource type="PackedScene" path="res://scenes/retro_overlay.tscn" id="6_rov"]
+
+[sub_resource type="Environment" id="Environment_apt"]
+background_mode = 1
+background_color = Color(0.02, 0.02, 0.015, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.70, 0.65, 0.56, 1)
+ambient_light_energy = 0.22
+tonemap_mode = 3
+tonemap_exposure = 0.86
+glow_enabled = true
+glow_intensity = 0.50
+glow_bloom = 0.14
+fog_enabled = true
+fog_light_color = Color(0.09, 0.08, 0.06, 1)
+fog_density = 0.026
+adjustment_enabled = true
+adjustment_contrast = 1.16
+adjustment_saturation = 0.94
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_elev"]
+size = Vector3(2.3, 2.4, 0.8)
+
+[node name="Apartment" type="Node3D"]
+script = ExtResource("1_ctrl")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_apt")
+
+[node name="ApartmentHallwayShell" parent="." instance=ExtResource("3_hall")]
+
+[node name="HallwayLights" type="Node3D" parent="."]
+
+[node name="DomeLight_1" type="OmniLight3D" parent="HallwayLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, 12.5)
+light_color = Color(0.98, 0.86, 0.62, 1)
+light_energy = 0.88
+omni_range = 8.0
+
+[node name="DomeLight_2" type="OmniLight3D" parent="HallwayLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, 7.5)
+light_color = Color(0.98, 0.86, 0.62, 1)
+light_energy = 0.78
+omni_range = 7.8
+
+[node name="DomeLight_3" type="OmniLight3D" parent="HallwayLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, 2.5)
+light_color = Color(0.96, 0.85, 0.60, 1)
+light_energy = 0.74
+omni_range = 7.5
+
+[node name="DomeLight_4" type="OmniLight3D" parent="HallwayLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, -2.5)
+light_color = Color(0.92, 0.86, 0.58, 1)
+light_energy = 0.72
+omni_range = 7.5
+
+[node name="DomeLight_5" type="OmniLight3D" parent="HallwayLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, -7.5)
+light_color = Color(0.92, 0.84, 0.58, 1)
+light_energy = 0.68
+omni_range = 7.5
+
+[node name="DomeLight_6" type="OmniLight3D" parent="HallwayLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.75, -12.5)
+light_color = Color(0.76, 0.84, 0.90, 1)
+light_energy = 0.82
+omni_range = 8.5
+
+[node name="FoyerLampLight" type="OmniLight3D" parent="HallwayLights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.35, 1.32, 11.6)
+light_color = Color(1, 0.85, 0.58, 1)
+light_energy = 0.85
+omni_range = 4.5
+
+[node name="DoorsContainer" type="Node3D" parent="."]
+[node name="ChosenWingMount" type="Node3D" parent="."]
+
+[node name="ReturnElevatorTrigger" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -9.45, 26.05)
+script = ExtResource("2_int")
+prompt_text = "INTERACT"
+interaction_type = "return_island"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ReturnElevatorTrigger"]
+shape = SubResource("BoxShape3D_elev")
+
+[node name="Player" parent="." instance=ExtResource("4_plr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -10.72, 24.4)
+
+[node name="HUD" parent="." instance=ExtResource("5_hud")]
+[node name="RetroOverlay" parent="." instance=ExtResource("6_rov")]

@@ -1,0 +1,411 @@
+[gd_scene load_steps=31 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/island_controller.gd" id="1_ctrl"]
+[ext_resource type="Script" path="res://scripts/world/interactable.gd" id="2_int"]
+[ext_resource type="Texture2D" path="res://assets/textures/sky_cobalt.png" id="3_sky"]
+[ext_resource type="Texture2D" path="res://assets/textures/note_paper_world.png" id="4_note"]
+[ext_resource type="PackedScene" path="res://assets/models/island_terrain.glb" id="5_terr"]
+[ext_resource type="PackedScene" path="res://assets/models/island_waterbounds.glb" id="6_wb"]
+[ext_resource type="PackedScene" path="res://assets/models/waterfall_grotto.glb" id="7_wf"]
+[ext_resource type="PackedScene" path="res://assets/models/arch_bridge.glb" id="8_br"]
+[ext_resource type="PackedScene" path="res://assets/models/wooden_pier.glb" id="9_pier"]
+[ext_resource type="PackedScene" path="res://assets/models/hotel_complex.glb" id="10_hot"]
+[ext_resource type="PackedScene" path="res://assets/models/palm_tree_a.glb" id="11_pa"]
+[ext_resource type="PackedScene" path="res://assets/models/palm_tree_b.glb" id="12_pb"]
+[ext_resource type="PackedScene" path="res://assets/models/lounger_white.glb" id="13_lw"]
+[ext_resource type="PackedScene" path="res://assets/models/lounger_pier.glb" id="14_lp"]
+[ext_resource type="PackedScene" path="res://assets/models/umbrella.glb" id="15_umb"]
+[ext_resource type="PackedScene" path="res://assets/models/buffet_table.glb" id="16_buf"]
+[ext_resource type="PackedScene" path="res://assets/models/lifebuoy.glb" id="17_lb"]
+[ext_resource type="PackedScene" path="res://assets/models/sprinkler.glb" id="18_sp"]
+[ext_resource type="PackedScene" path="res://assets/models/foliage_bougainvillea.glb" id="19_boug"]
+[ext_resource type="PackedScene" path="res://assets/models/foliage_fern.glb" id="20_fern"]
+[ext_resource type="PackedScene" path="res://assets/models/hanging_vines.glb" id="21_vine"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="22_plr"]
+[ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="23_hud"]
+[ext_resource type="PackedScene" path="res://scenes/retro_overlay.tscn" id="24_rov"]
+[ext_resource type="PackedScene" path="res://assets/models/distant_horizon.glb" id="25_hor"]
+[ext_resource type="PackedScene" path="res://assets/models/item_key.glb" id="26_key"]
+
+[sub_resource type="PanoramaSkyMaterial" id="PanoramaSkyMaterial_sky"]
+panorama = ExtResource("3_sky")
+
+[sub_resource type="Sky" id="Sky_island"]
+sky_material = SubResource("PanoramaSkyMaterial_sky")
+
+[sub_resource type="Environment" id="Environment_island"]
+background_mode = 2
+sky = SubResource("Sky_island")
+ambient_light_source = 2
+ambient_light_color = Color(0.22, 0.42, 0.82, 1)
+ambient_light_energy = 0.28
+tonemap_mode = 3
+tonemap_exposure = 0.76
+glow_enabled = true
+glow_intensity = 0.35
+glow_bloom = 0.03
+glow_hdr_threshold = 1.45
+fog_enabled = true
+fog_light_color = Color(0.12, 0.48, 0.84, 1)
+fog_density = 0.0011
+fog_sky_affect = 0.0
+adjustment_enabled = true
+adjustment_brightness = 0.94
+adjustment_contrast = 1.18
+adjustment_saturation = 1.28
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_lagoon"]
+size = Vector2(36, 26)
+subdivide_width = 36
+subdivide_depth = 26
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ocean"]
+size = Vector2(1200, 1200)
+subdivide_width = 56
+subdivide_depth = 56
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_spray"]
+top_radius = 2.65
+bottom_radius = 0.06
+height = 1.65
+radial_segments = 24
+cap_top = false
+cap_bottom = false
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_note"]
+albedo_color = Color(0.92, 0.84, 0.72, 1)
+albedo_texture = ExtResource("4_note")
+roughness = 0.92
+
+[sub_resource type="BoxMesh" id="BoxMesh_note"]
+material = SubResource("StandardMaterial3D_note")
+size = Vector3(0.32, 0.016, 0.42)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_note"]
+size = Vector3(0.85, 0.65, 0.85)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_door"]
+size = Vector3(2.8, 2.8, 1.35)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_key"]
+size = Vector3(0.85, 0.72, 0.85)
+
+[node name="Island" type="Node3D"]
+script = ExtResource("1_ctrl")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_island")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.961262, -0.169553, 0.217371, 0, 0.788011, 0.615661, -0.275637, -0.591811, 0.757485, 0, 26, 0)
+light_color = Color(1, 0.94, 0.82, 1)
+light_energy = 0.92
+shadow_enabled = true
+shadow_bias = 0.06
+shadow_normal_bias = 1.6
+directional_shadow_mode = 0
+directional_shadow_fade_start = 0.85
+directional_shadow_max_distance = 72.0
+
+[node name="IslandTerrain" parent="." instance=ExtResource("5_terr")]
+[node name="IslandWaterBounds" parent="." instance=ExtResource("6_wb")]
+[node name="WaterfallGrotto" parent="." instance=ExtResource("7_wf")]
+[node name="ArchBridge" parent="." instance=ExtResource("8_br")]
+[node name="WoodenPier" parent="." instance=ExtResource("9_pier")]
+[node name="HotelComplex" parent="." instance=ExtResource("10_hot")]
+[node name="DistantHorizon" parent="." instance=ExtResource("25_hor")]
+
+[node name="LagoonWater" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.8, -0.22, -0.4)
+mesh = SubResource("PlaneMesh_lagoon")
+
+[node name="OuterOceanWater" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.44, 0)
+mesh = SubResource("PlaneMesh_ocean")
+
+[node name="Palms" type="Node3D" parent="."]
+
+[node name="Palm_WestIsland1" parent="Palms" instance=ExtResource("11_pa")]
+transform = Transform3D(0.95, 0, 0.31, 0, 1, 0, -0.31, 0, 0.95, -5.2, 0.24, -0.4)
+
+[node name="Palm_WestIsland2" parent="Palms" instance=ExtResource("12_pb")]
+transform = Transform3D(-0.75, 0, 0.66, 0, 0.88, 0, -0.66, 0, -0.75, -6.3, 0.20, 1.2)
+
+[node name="Palm_EastIsland1" parent="Palms" instance=ExtResource("12_pb")]
+transform = Transform3D(0.86, 0, -0.51, 0, 1.04, 0, 0.51, 0, 0.86, 4.6, 0.24, -1.1)
+
+[node name="Palm_EastIsland2" parent="Palms" instance=ExtResource("11_pa")]
+transform = Transform3D(-0.60, 0, -0.80, 0, 0.92, 0, 0.80, 0, -0.60, 6.0, 0.20, 0.6)
+
+[node name="Palm_SW_Left" parent="Palms" instance=ExtResource("12_pb")]
+transform = Transform3D(0.82, 0, 0.57, 0, 1.12, 0, -0.57, 0, 0.82, -14.2, 0.0, 14.4)
+
+[node name="Palm_SW_Right" parent="Palms" instance=ExtResource("11_pa")]
+transform = Transform3D(-0.78, 0, 0.62, 0, 1.05, 0, -0.62, 0, -0.78, -2.2, 0.0, 16.4)
+
+[node name="Palm_CliffTop1" parent="Palms" instance=ExtResource("11_pa")]
+transform = Transform3D(0.96, 0, -0.28, 0, 0.95, 0, 0.28, 0, 0.96, -18.4, 7.6, 2.0)
+
+[node name="Palm_CliffTop2" parent="Palms" instance=ExtResource("12_pb")]
+transform = Transform3D(0.75, 0, 0.66, 0, 0.86, 0, -0.66, 0, 0.75, -18.2, 7.5, -3.6)
+
+[node name="Palm_CliffCaveTop" parent="Palms" instance=ExtResource("11_pa")]
+transform = Transform3D(0.55, 0, 0.83, 0, 0.82, 0, -0.83, 0, 0.55, -16.2, 5.4, -7.8)
+
+[node name="Palm_NorthW" parent="Palms" instance=ExtResource("12_pb")]
+transform = Transform3D(0.80, 0, 0.60, 0, 1.08, 0, -0.60, 0, 0.80, -14.6, 0.0, -14.5)
+
+[node name="Palm_NorthE" parent="Palms" instance=ExtResource("11_pa")]
+transform = Transform3D(-0.85, 0, 0.52, 0, 1.05, 0, -0.52, 0, -0.85, 9.8, 0.0, -13.8)
+
+[node name="Palm_EastLawn1" parent="Palms" instance=ExtResource("12_pb")]
+transform = Transform3D(-0.92, 0, -0.39, 0, 1.15, 0, 0.39, 0, -0.92, 23.0, 0.10, -9.0)
+
+[node name="Palm_EastLawn2" parent="Palms" instance=ExtResource("11_pa")]
+transform = Transform3D(-0.86, 0, 0.51, 0, 1.05, 0, -0.51, 0, -0.86, 23.8, 0.14, -2.0)
+
+[node name="Palm_EastLawn3" parent="Palms" instance=ExtResource("12_pb")]
+transform = Transform3D(-0.72, 0, 0.69, 0, 1.12, 0, -0.69, 0, -0.72, 22.8, 0.12, 5.4)
+
+[node name="Palm_EastLawn4" parent="Palms" instance=ExtResource("11_pa")]
+transform = Transform3D(-0.95, 0, -0.31, 0, 1.0, 0, 0.31, 0, -0.95, 21.0, 0.06, 10.6)
+
+[node name="Palm_SE_Prom1" parent="Palms" instance=ExtResource("11_pa")]
+transform = Transform3D(0.76, 0, -0.65, 0, 1.08, 0, 0.65, 0, 0.76, 9.6, 0.0, 13.0)
+
+[node name="Palm_SE_Prom2" parent="Palms" instance=ExtResource("12_pb")]
+transform = Transform3D(0.45, 0, -0.89, 0, 1.0, 0, 0.89, 0, 0.45, 18.4, 0.0, 14.8)
+
+[node name="Palm_BuffetKeyTree" parent="Palms" instance=ExtResource("11_pa")]
+transform = Transform3D(-0.78, 0, -0.62, 0, 0.94, 0, 0.62, 0, -0.78, 1.85, 0.0, -11.4)
+
+[node name="Props" type="Node3D" parent="."]
+
+[node name="SW_Lounger1" parent="Props" instance=ExtResource("13_lw")]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, -9.4, 0.0, 12.2)
+
+[node name="SW_Lounger2" parent="Props" instance=ExtResource("13_lw")]
+transform = Transform3D(0.819, 0, 0.574, 0, 1, 0, -0.574, 0, 0.819, -11.2, 0.0, 13.4)
+
+[node name="BuffetTable" parent="Props" instance=ExtResource("16_buf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.2, 0.0, -12.4)
+
+[node name="Lifebuoy" parent="Props" instance=ExtResource("17_lb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.2, -0.20, -5.4)
+
+[node name="Sprinkler" parent="Props" instance=ExtResource("18_sp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.6, 0.16, 6.2)
+
+[node name="LawnUmbrella_1" parent="Props" instance=ExtResource("15_umb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 17.5, 0.16, -6.2)
+
+[node name="LawnLounger_1" parent="Props" instance=ExtResource("13_lw")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 16.5, 0.14, -5.8)
+
+[node name="LawnUmbrella_2" parent="Props" instance=ExtResource("15_umb")]
+transform = Transform3D(0.92, 0, 0.39, 0, 1, 0, -0.39, 0, 0.92, 17.8, 0.18, -3.2)
+
+[node name="LawnLounger_2" parent="Props" instance=ExtResource("13_lw")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 16.8, 0.16, -2.8)
+
+[node name="LawnUmbrella_3" parent="Props" instance=ExtResource("15_umb")]
+transform = Transform3D(0.85, 0, -0.52, 0, 1, 0, 0.52, 0, 0.85, 18.0, 0.20, 0.8)
+
+[node name="LawnLounger_3" parent="Props" instance=ExtResource("13_lw")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 17.0, 0.18, 1.2)
+
+[node name="LawnUmbrella_4" parent="Props" instance=ExtResource("15_umb")]
+transform = Transform3D(0.75, 0, 0.66, 0, 1, 0, -0.66, 0, 0.75, 17.6, 0.18, 4.0)
+
+[node name="LawnLounger_4" parent="Props" instance=ExtResource("13_lw")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 16.6, 0.16, 4.4)
+
+[node name="LawnUmbrella_5" parent="Props" instance=ExtResource("15_umb")]
+transform = Transform3D(0.95, 0, -0.31, 0, 1, 0, 0.31, 0, 0.95, 16.9, 0.14, 7.2)
+
+[node name="LawnLounger_5" parent="Props" instance=ExtResource("13_lw")]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 15.9, 0.12, 7.5)
+
+[node name="PierLoungerEnsemble" parent="Props" instance=ExtResource("14_lp")]
+transform = Transform3D(0.866, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866, 12.2, 0.0, 16.2)
+
+[node name="Foliage" type="Node3D" parent="."]
+
+[node name="Boug_SW1" parent="Foliage" instance=ExtResource("19_boug")]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, -12.6, 0.42, 12.4)
+
+[node name="Boug_SW2" parent="Foliage" instance=ExtResource("19_boug")]
+transform = Transform3D(1.30, 0, 0.3, 0, 1.30, 0, -0.3, 0, 1.30, -14.0, 0.42, 9.8)
+
+[node name="Boug_SW3" parent="Foliage" instance=ExtResource("19_boug")]
+transform = Transform3D(1.10, 0, -0.4, 0, 1.10, 0, 0.4, 0, 1.10, -14.1, 0.36, 8.2)
+
+[node name="Fern_SW1" parent="Foliage" instance=ExtResource("20_fern")]
+transform = Transform3D(1.20, 0, 0, 0, 1.20, 0, 0, 0, 1.20, -9.8, 0.0, 15.6)
+
+[node name="Fern_SW2" parent="Foliage" instance=ExtResource("20_fern")]
+transform = Transform3D(1.15, 0, 0.4, 0, 1.15, 0, -0.4, 0, 1.15, -3.5, 0.0, 15.8)
+
+[node name="Fern_Overlook1" parent="Foliage" instance=ExtResource("20_fern")]
+transform = Transform3D(1.35, 0, 0, 0, 1.35, 0, 0, 0, 1.35, -15.6, 0.85, 6.2)
+
+[node name="Fern_Overlook2" parent="Foliage" instance=ExtResource("20_fern")]
+transform = Transform3D(1.25, 0, 0.5, 0, 1.25, 0, -0.5, 0, 1.25, -16.2, 1.4, 4.4)
+
+[node name="Fern_CliffNorth" parent="Foliage" instance=ExtResource("20_fern")]
+transform = Transform3D(1.30, 0, 0, 0, 1.30, 0, 0, 0, 1.30, -14.6, 1.1, -9.5)
+
+[node name="Vines_WaterfallS" parent="Foliage" instance=ExtResource("21_vine")]
+transform = Transform3D(0, 0, 1, 0, 1.2, 0, -1, 0, 0, -14.8, 5.4, 2.7)
+
+[node name="Vines_Cave1" parent="Foliage" instance=ExtResource("21_vine")]
+transform = Transform3D(0, 0, 1, 0, 1.05, 0, -1, 0, 0, -14.9, 5.1, -4.6)
+
+[node name="Vines_Cave2" parent="Foliage" instance=ExtResource("21_vine")]
+transform = Transform3D(0, 0, 1, 0, 1.1, 0, -1, 0, 0, -14.9, 5.0, -7.4)
+
+[node name="Boug_BuffetW" parent="Foliage" instance=ExtResource("19_boug")]
+transform = Transform3D(1.20, 0, 0, 0, 1.20, 0, 0, 0, 1.20, -8.7, 0.42, -12.4)
+
+[node name="Fern_BuffetE" parent="Foliage" instance=ExtResource("20_fern")]
+transform = Transform3D(1.25, 0, 0, 0, 1.25, 0, 0, 0, 1.25, 3.5, 0.42, -12.3)
+
+[node name="Boug_SE1" parent="Foliage" instance=ExtResource("19_boug")]
+transform = Transform3D(1.20, 0, 0, 0, 1.20, 0, 0, 0, 1.20, 12.2, 0.42, 12.4)
+
+[node name="Fern_SE2" parent="Foliage" instance=ExtResource("20_fern")]
+transform = Transform3D(1.20, 0, 0, 0, 1.20, 0, 0, 0, 1.20, 15.6, 0.42, 13.7)
+
+[node name="Fern_WestIsland" parent="Foliage" instance=ExtResource("20_fern")]
+transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, -6.2, 0.22, -0.8)
+
+[node name="Fern_EastIsland" parent="Foliage" instance=ExtResource("20_fern")]
+transform = Transform3D(0.95, 0, 0, 0, 0.95, 0, 0, 0, 0.95, 5.8, 0.22, -1.6)
+
+[node name="Boug_EastLawnBack" parent="Foliage" instance=ExtResource("19_boug")]
+transform = Transform3D(1.15, 0, 0, 0, 1.15, 0, 0, 0, 1.15, 22.8, 0.05, 1.6)
+
+[node name="Effects" type="Node3D" parent="."]
+
+[node name="SprinklerCone" type="MeshInstance3D" parent="Effects"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20.6, 1.05, 6.2)
+mesh = SubResource("CylinderMesh_spray")
+
+[node name="Interactables" type="Node3D" parent="."]
+
+[node name="Note1_Lagoon" type="StaticBody3D" parent="Interactables"]
+transform = Transform3D(0.866, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866, -9.4, 0.50, 12.2)
+script = ExtResource("2_int")
+prompt_text = "[E] Read Postcard"
+interaction_type = "note"
+note_id = "note_1"
+
+[node name="PaperMesh" type="MeshInstance3D" parent="Interactables/Note1_Lagoon"]
+mesh = SubResource("BoxMesh_note")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/Note1_Lagoon"]
+shape = SubResource("BoxShape3D_note")
+
+[node name="Note2_Waterfall" type="StaticBody3D" parent="Interactables"]
+transform = Transform3D(0.92, 0, -0.39, 0, 1, 0, 0.39, 0, 0.92, -12.65, 0.56, 8.35)
+script = ExtResource("2_int")
+prompt_text = "[E] Read Damp Page"
+interaction_type = "note"
+note_id = "note_2"
+
+[node name="PaperMesh" type="MeshInstance3D" parent="Interactables/Note2_Waterfall"]
+mesh = SubResource("BoxMesh_note")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/Note2_Waterfall"]
+shape = SubResource("BoxShape3D_note")
+
+[node name="Note3_Buffet" type="StaticBody3D" parent="Interactables"]
+transform = Transform3D(0.98, 0, 0.18, 0, 1, 0, -0.18, 0, 0.98, -4.1, 0.90, -12.15)
+script = ExtResource("2_int")
+prompt_text = "[E] Read Buffet Napkin"
+interaction_type = "note"
+note_id = "note_3"
+
+[node name="PaperMesh" type="MeshInstance3D" parent="Interactables/Note3_Buffet"]
+mesh = SubResource("BoxMesh_note")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/Note3_Buffet"]
+shape = SubResource("BoxShape3D_note")
+
+[node name="Note4_Lawn" type="StaticBody3D" parent="Interactables"]
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 17.0, 0.67, 1.2)
+script = ExtResource("2_int")
+prompt_text = "[E] Read Folded Note"
+interaction_type = "note"
+note_id = "note_4"
+
+[node name="PaperMesh" type="MeshInstance3D" parent="Interactables/Note4_Lawn"]
+mesh = SubResource("BoxMesh_note")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/Note4_Lawn"]
+shape = SubResource("BoxShape3D_note")
+
+[node name="Note5_PierLounger" type="StaticBody3D" parent="Interactables"]
+transform = Transform3D(0.866, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866, 12.1, 0.54, 16.55)
+script = ExtResource("2_int")
+prompt_text = "[E] Read Page in Book"
+interaction_type = "note"
+note_id = "note_5"
+
+[node name="PaperMesh" type="MeshInstance3D" parent="Interactables/Note5_PierLounger"]
+mesh = SubResource("BoxMesh_note")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/Note5_PierLounger"]
+shape = SubResource("BoxShape3D_note")
+
+[node name="Note6_PierTip" type="StaticBody3D" parent="Interactables"]
+transform = Transform3D(0.95, 0, 0.31, 0, 1, 0, -0.31, 0, 0.95, 16.84, 0.78, 30.4)
+script = ExtResource("2_int")
+prompt_text = "[E] Read Weathered Note"
+interaction_type = "note"
+note_id = "note_6"
+
+[node name="PaperMesh" type="MeshInstance3D" parent="Interactables/Note6_PierTip"]
+mesh = SubResource("BoxMesh_note")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/Note6_PierTip"]
+shape = SubResource("BoxShape3D_note")
+
+[node name="EnterApartmentTrigger" type="StaticBody3D" parent="Interactables"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.13, 1.38, -17.35)
+script = ExtResource("2_int")
+prompt_text = "[E] Enter Solamar Apartments"
+interaction_type = "enter_apartment"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interactables/EnterApartmentTrigger"]
+shape = SubResource("BoxShape3D_door")
+
+[node name="LobbyWarmLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.13, 2.4, -15.8)
+light_color = Color(1, 0.90, 0.68, 1)
+light_energy = 1.55
+omni_range = 10.5
+
+[node name="DiningTerraceLight1" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.4, 3.1, -11.8)
+light_color = Color(1, 0.92, 0.74, 1)
+light_energy = 1.35
+omni_range = 11.5
+
+[node name="DiningTerraceLight2" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.2, 3.0, -12.0)
+light_color = Color(1, 0.90, 0.72, 1)
+light_energy = 1.10
+omni_range = 9.5
+
+[node name="PalmKeyTerraceLight" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.4, 3.2, -10.8)
+light_color = Color(1, 0.92, 0.72, 1)
+light_energy = 1.15
+omni_range = 9.5
+
+[node name="Player" parent="." instance=ExtResource("22_plr")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.8, 0.05, 14.8)
+
+[node name="HUD" parent="." instance=ExtResource("23_hud")]
+[node name="RetroOverlay" parent="." instance=ExtResource("24_rov")]

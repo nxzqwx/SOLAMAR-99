@@ -1,0 +1,163 @@
+[gd_scene load_steps=8 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/hospital_ending.gd" id="1_ctrl"]
+[ext_resource type="PackedScene" path="res://assets/models/hospital_room.glb" id="2_hosp"]
+[ext_resource type="PackedScene" path="res://scenes/retro_overlay.tscn" id="3_rov"]
+
+[sub_resource type="Environment" id="Environment_hosp"]
+background_mode = 1
+background_color = Color(0.015, 0.025, 0.04, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.12, 0.22, 0.36, 1)
+ambient_light_energy = 0.13
+tonemap_mode = 3
+tonemap_exposure = 0.72
+glow_enabled = true
+glow_intensity = 0.55
+glow_bloom = 0.14
+fog_enabled = true
+fog_light_color = Color(0.05, 0.09, 0.13, 1)
+fog_density = 0.032
+adjustment_enabled = true
+adjustment_contrast = 1.16
+adjustment_saturation = 0.86
+
+[sub_resource type="SystemFont" id="SystemFont_outro"]
+font_names = PackedStringArray("Georgia", "Times New Roman", "Palatino Linotype", "Serif")
+subpixel_positioning = 0
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_outro"]
+
+[node name="HospitalEnding" type="Node3D"]
+script = ExtResource("1_ctrl")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_hosp")
+
+[node name="HospitalRoom" parent="." instance=ExtResource("2_hosp")]
+
+[node name="BedCamera" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 1.36)
+current = true
+fov = 68.0
+near = 0.06
+far = 40.0
+
+[node name="Lights" type="Node3D" parent="."]
+
+[node name="WindowRainLight" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.05, 1.65, -0.55)
+light_color = Color(0.24, 0.48, 0.94, 1)
+light_energy = 0.72
+omni_range = 6.8
+shadow_enabled = true
+
+[node name="ECGMonitorLight" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.85, 1.25, -0.78)
+light_color = Color(0.18, 0.98, 0.46, 1)
+light_energy = 0.62
+omni_range = 4.2
+
+[node name="CorridorDoorGlow" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.65, -2.42)
+light_color = Color(0.76, 0.86, 0.72, 1)
+light_energy = 0.34
+omni_range = 4.6
+
+[node name="BedsideWarmDim" type="OmniLight3D" parent="Lights"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.05, 1.25, 0.95)
+light_color = Color(0.95, 0.82, 0.56, 1)
+light_energy = 0.22
+omni_range = 2.8
+
+[node name="DoorNumLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.52, -2.72)
+modulate = Color(0.76, 0.84, 0.78, 0.85)
+outline_modulate = Color(0.06, 0.1, 0.12, 0.9)
+text = "402"
+font_size = 44
+pixel_size = 0.0036
+
+[node name="RetroOverlay" parent="." instance=ExtResource("3_rov")]
+
+[node name="CreditsLayer" type="CanvasLayer" parent="."]
+layer = 25
+
+[node name="WakeSubtitle" type="Label" parent="CreditsLayer"]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -460.0
+offset_top = -98.0
+offset_right = 460.0
+offset_bottom = -52.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(0.92, 0.96, 0.94, 0.92)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.92)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="FadeBlack" type="ColorRect" parent="CreditsLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 0)
+
+[node name="CreditsBox" type="VBoxContainer" parent="CreditsLayer"]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -420.0
+offset_top = -140.0
+offset_right = 420.0
+offset_bottom = 140.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 26
+alignment = 1
+
+[node name="SolamarLetters" type="HBoxContainer" parent="CreditsLayer/CreditsBox"]
+layout_mode = 2
+theme_override_constants/separation = 28
+alignment = 1
+
+[node name="YearLabel" type="Label" parent="CreditsLayer/CreditsBox"]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.74, 0.66, 0.85)
+theme_override_fonts/font = SubResource("SystemFont_outro")
+theme_override_font_sizes/font_size = 20
+text = "' 9 9"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="CreditsLayer/CreditsBox"]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+
+[node name="ReturnButton" type="Button" parent="CreditsLayer/CreditsBox"]
+modulate = Color(1, 1, 1, 0)
+custom_minimum_size = Vector2(260, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.84, 0.82, 0.74, 0.88)
+theme_override_colors/font_focus_color = Color(1, 0.90, 0.62, 1)
+theme_override_colors/font_hover_color = Color(1, 0.90, 0.62, 1)
+theme_override_fonts/font = SubResource("SystemFont_outro")
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxEmpty_outro")
+theme_override_styles/hover = SubResource("StyleBoxEmpty_outro")
+theme_override_styles/pressed = SubResource("StyleBoxEmpty_outro")
+theme_override_styles/focus = SubResource("StyleBoxEmpty_outro")
+text = "RETURN TO TITLE"

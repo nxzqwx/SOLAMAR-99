@@ -1,0 +1,60 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/retro_overlay.gd" id="1_ov"]
+[ext_resource type="Shader" path="res://shaders/ps1_post.gdshader" id="2_sh"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_post"]
+shader = ExtResource("2_sh")
+shader_parameter/ps1_resolution = Vector2(384, 288)
+shader_parameter/dither_strength = 0.55
+shader_parameter/color_levels = 24.0
+shader_parameter/dread_level = 0.0
+shader_parameter/scanline_strength = 0.12
+shader_parameter/vhs_bleed = 1.65
+shader_parameter/dream_bloom = 0.24
+shader_parameter/tape_grain = 0.042
+shader_parameter/warp_level = 0.0
+shader_parameter/eyelid_open = 1.0
+
+[node name="RetroOverlay" type="CanvasLayer"]
+layer = 10
+script = ExtResource("1_ov")
+
+[node name="ScreenRect" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+material = SubResource("ShaderMaterial_post")
+
+[node name="VHSTopLabel" type="Label" parent="."]
+offset_left = 28.0
+offset_top = 74.0
+offset_right = 240.0
+offset_bottom = 104.0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.98, 1, 0.78)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 18
+text = "PLAY  ►"
+
+[node name="VHSBottomLabel" type="Label" parent="."]
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 28.0
+offset_top = -46.0
+offset_right = 460.0
+offset_bottom = -18.0
+grow_vertical = 0
+mouse_filter = 2
+theme_override_colors/font_color = Color(0.96, 0.98, 1, 0.74)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.85)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 16
+text = "SP   AUG 14 1999   03:42:00 PM"

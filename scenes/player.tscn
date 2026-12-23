@@ -1,0 +1,44 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scripts/world/player.gd" id="1_player"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_body"]
+radius = 0.34
+height = 1.72
+
+[node name="Player" type="CharacterBody3D" groups=["player"]]
+collision_layer = 0
+collision_mask = 3
+floor_max_angle = 0.802851
+floor_snap_length = 0.35
+script = ExtResource("1_player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0)
+shape = SubResource("CapsuleShape3D_body")
+
+[node name="Head" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.62, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head"]
+current = true
+fov = 68.0
+near = 0.03
+far = 850.0
+
+[node name="InteractRay" type="RayCast3D" parent="Head/Camera3D"]
+target_position = Vector3(0, 0, -3.25)
+collision_mask = 5
+
+[node name="Flashlight" type="SpotLight3D" parent="Head/Camera3D"]
+visible = true
+light_color = Color(1, 0.96, 0.84, 1)
+light_energy = 0.0
+spot_range = 26.0
+spot_angle = 44.0
+spot_attenuation = 1.15
+
+[node name="GroundRay" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
+target_position = Vector3(0, -1.6, 0)
+collision_mask = 1

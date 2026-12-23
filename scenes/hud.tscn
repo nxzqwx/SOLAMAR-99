@@ -1,0 +1,618 @@
+[gd_scene load_steps=9 format=3]
+
+[ext_resource type="Script" path="res://scripts/ui/hud.gd" id="1_hud"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_note"]
+bg_color = Color(0.95, 0.91, 0.82, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.45, 0.36, 0.24, 0.9)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_color = Color(0, 0, 0, 0.48)
+shadow_size = 16
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_padlock"]
+bg_color = Color(0.11, 0.10, 0.09, 0.96)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.76, 0.62, 0.28, 0.92)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+shadow_color = Color(0, 0, 0, 0.65)
+shadow_size = 20
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_btn"]
+bg_color = Color(0.18, 0.28, 0.42, 0.92)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.84, 0.78, 0.62, 0.9)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nokia_lcd"]
+bg_color = Color(0.57, 0.69, 0.44, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.16, 0.24, 0.12, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_nokia_sel"]
+bg_color = Color(0.08, 0.15, 0.06, 0.98)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+
+[sub_resource type="SystemFont" id="SystemFont_cjk"]
+font_names = PackedStringArray("Microsoft YaHei", "SimSun", "Yu Gothic", "Segoe UI", "Sans-Serif")
+
+[sub_resource type="SystemFont" id="SystemFont_nokia"]
+font_names = PackedStringArray("Consolas", "Microsoft YaHei", "SimSun", "Courier New", "Monospace")
+font_weight = 700
+
+[node name="HUD" type="CanvasLayer"]
+layer = 20
+script = ExtResource("1_hud")
+
+[node name="PhoneCamViewport" type="SubViewport" parent="."]
+handle_input_locally = false
+size = Vector2i(240, 220)
+render_target_update_mode = 0
+
+[node name="PhoneLiveCam" type="Camera3D" parent="PhoneCamViewport"]
+fov = 34.0
+near = 0.08
+far = 850.0
+
+[node name="NokiaLCDViewport" type="SubViewport" parent="."]
+disable_3d = true
+handle_input_locally = false
+size = Vector2i(480, 588)
+render_target_update_mode = 0
+
+[node name="LCDScreen" type="PanelContainer" parent="NokiaLCDViewport"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_nokia_lcd")
+
+[node name="LCDPad" type="MarginContainer" parent="NokiaLCDViewport/LCDScreen"]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 8
+
+[node name="LCDVBox" type="VBoxContainer" parent="NokiaLCDViewport/LCDScreen/LCDPad"]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="LCDStatusBar" type="HBoxContainer" parent="NokiaLCDViewport/LCDScreen/LCDPad/LCDVBox"]
+layout_mode = 2
+
+[node name="CarrierLbl" type="Label" parent="NokiaLCDViewport/LCDScreen/LCDPad/LCDVBox/LCDStatusBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.06, 0.12, 0.04, 1)
+theme_override_fonts/font = SubResource("SystemFont_nokia")
+theme_override_font_sizes/font_size = 21
+text = "ıll SOLAMAR-99"
+
+[node name="ClockBatLbl" type="Label" parent="NokiaLCDViewport/LCDScreen/LCDPad/LCDVBox/LCDStatusBar"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.06, 0.12, 0.04, 1)
+theme_override_fonts/font = SubResource("SystemFont_nokia")
+theme_override_font_sizes/font_size = 21
+text = "17:42 [██▌]"
+horizontal_alignment = 2
+
+[node name="StatusDiv" type="ColorRect" parent="NokiaLCDViewport/LCDScreen/LCDPad/LCDVBox"]
+custom_minimum_size = Vector2(0, 3)
+layout_mode = 2
+color = Color(0.09, 0.16, 0.06, 0.90)
+
+[node name="PhoneHomePage" type="VBoxContainer" parent="NokiaLCDViewport/LCDScreen/LCDPad/LCDVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="MenuHdr" type="Label" parent="NokiaLCDViewport/LCDScreen/LCDPad/LCDVBox/PhoneHomePage"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.06, 0.12, 0.04, 1)
+theme_override_fonts/font = SubResource("SystemFont_nokia")
+theme_override_font_sizes/font_size = 28
+text = "── MAIN MENU ──"
+horizontal_alignment = 1
+
+[node name="LiveTranslateLbl" type="Label" parent="NokiaLCDViewport/LCDScreen/LCDPad/LCDVBox/PhoneHomePage"]
+custom_minimum_size = Vector2(0, 86)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.84, 0.56, 1)
+theme_override_fonts/font = SubResource("SystemFont_nokia")
+theme_override_font_sizes/font_size = 33
+theme_override_styles/normal = SubResource("StyleBoxFlat_nokia_sel")
+text = " ▶ 1. LIVE TRANSLATE"
+vertical_alignment = 1
+
+[node name="UploadsLbl" type="Label" parent="NokiaLCDViewport/LCDScreen/LCDPad/LCDVBox/PhoneHomePage"]
+custom_minimum_size = Vector2(0, 86)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.05, 0.10, 0.03, 1)
+theme_override_fonts/font = SubResource("SystemFont_nokia")
+theme_override_font_sizes/font_size = 33
+text = "   2. UPLOADS (0)"
+vertical_alignment = 1
+
+[node name="HomeHint" type="Label" parent="NokiaLCDViewport/LCDScreen/LCDPad/LCDVBox/PhoneHomePage"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.08, 0.15, 0.06, 0.96)
+theme_override_fonts/font = SubResource("SystemFont_nokia")
+theme_override_font_sizes/font_size = 22
+text = "[1] LIVE CAM   [2] SMS\n[CLICK / E] SELECT"
+autowrap_mode = 2
+vertical_alignment = 2
+
+[node name="HomeSoftRow" type="HBoxContainer" parent="NokiaLCDViewport/LCDScreen/LCDPad/LCDVBox/PhoneHomePage"]
+layout_mode = 2
+
+[node name="SoftSelect" type="Label" parent="NokiaLCDViewport/LCDScreen/LCDPad/LCDVBox/PhoneHomePage/HomeSoftRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.06, 0.12, 0.04, 1)
+theme_override_fonts/font = SubResource("SystemFont_nokia")
+theme_override_font_sizes/font_size = 20
+text = "OK [CLICK]"
+
+[node name="SoftExit" type="Label" parent="NokiaLCDViewport/LCDScreen/LCDPad/LCDVBox/PhoneHomePage/HomeSoftRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.06, 0.12, 0.04, 1)
+theme_override_fonts/font = SubResource("SystemFont_nokia")
+theme_override_font_sizes/font_size = 20
+text = "STOW [C]"
+horizontal_alignment = 2
+
+[node name="PhoneTranslatePage" type="VBoxContainer" parent="NokiaLCDViewport/LCDScreen/LCDPad/LCDVBox"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 5
+
+[node name="CamHeaderRow" type="HBoxContainer" parent="NokiaLCDViewport/LCDScreen/LCDPad/LCDVBox/PhoneTranslatePage"]
+layout_mode = 2
+
+[node name="CamTitle" type="Label" parent="NokiaLCDViewport/LCDScreen/LCDPad/LCDVBox/PhoneTranslatePage/CamHeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.06, 0.12, 0.04, 1)
+theme_override_fonts/font = SubResource("SystemFont_nokia")
+theme_override_font_sizes/font_size = 21
+text = "◉ LIVE TRANSLATE"
+
+[node name="CamZoomLbl" type="Label" parent="NokiaLCDViewport/LCDScreen/LCDPad/LCDVBox/PhoneTranslatePage/CamHeaderRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.06, 0.12, 0.04, 1)
+theme_override_fonts/font = SubResource("SystemFont_nokia")
+theme_override_font_sizes/font_size = 21
+text = "1.6x"
+horizontal_alignment = 2
+
+[node name="CamFeedWrap" type="Control" parent="NokiaLCDViewport/LCDScreen/LCDPad/LCDVBox/PhoneTranslatePage"]
+custom_minimum_size = Vector2(0, 368)
+layout_mode = 2
+size_flags_vertical = 3
+clip_contents = true
+
+[node name="CamFeedRect" type="TextureRect" parent="NokiaLCDViewport/LCDScreen/LCDPad/LCDVBox/PhoneTranslatePage/CamFeedWrap"]
+modulate = Color(0.84, 0.99, 0.78, 1)
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+expand_mode = 1
+stretch_mode = 6
+
+[node name="ScanReticle" type="Label" parent="NokiaLCDViewport/LCDScreen/LCDPad/LCDVBox/PhoneTranslatePage/CamFeedWrap"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_top = -36.0
+offset_right = 150.0
+offset_bottom = 36.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.88, 1, 0.76, 0.95)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.95)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_fonts/font = SubResource("SystemFont_nokia")
+theme_override_font_sizes/font_size = 32
+text = "[   +   ]"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PhoneScanFlash" type="ColorRect" parent="NokiaLCDViewport/LCDScreen/LCDPad/LCDVBox/PhoneTranslatePage/CamFeedWrap"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.92, 1.0, 0.84, 0)
+
+[node name="ScanStatusBar" type="Label" parent="NokiaLCDViewport/LCDScreen/LCDPad/LCDVBox/PhoneTranslatePage"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.06, 0.12, 0.04, 1)
+theme_override_fonts/font = SubResource("SystemFont_nokia")
+theme_override_font_sizes/font_size = 23
+text = "AIM AT LETTER OR SUN"
+horizontal_alignment = 1
+
+[node name="CamSoftRow" type="HBoxContainer" parent="NokiaLCDViewport/LCDScreen/LCDPad/LCDVBox/PhoneTranslatePage"]
+layout_mode = 2
+
+[node name="CamSoftL" type="Label" parent="NokiaLCDViewport/LCDScreen/LCDPad/LCDVBox/PhoneTranslatePage/CamSoftRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.06, 0.12, 0.04, 1)
+theme_override_fonts/font = SubResource("SystemFont_nokia")
+theme_override_font_sizes/font_size = 19
+text = "SCAN [CLICK] ZOOM [WHL]"
+
+[node name="CamSoftR" type="Label" parent="NokiaLCDViewport/LCDScreen/LCDPad/LCDVBox/PhoneTranslatePage/CamSoftRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.06, 0.12, 0.04, 1)
+theme_override_fonts/font = SubResource("SystemFont_nokia")
+theme_override_font_sizes/font_size = 19
+text = "BACK"
+horizontal_alignment = 2
+
+[node name="PhoneUploadsPage" type="VBoxContainer" parent="NokiaLCDViewport/LCDScreen/LCDPad/LCDVBox"]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+
+[node name="SmsHeaderRow" type="HBoxContainer" parent="NokiaLCDViewport/LCDScreen/LCDPad/LCDVBox/PhoneUploadsPage"]
+layout_mode = 2
+
+[node name="SmsInboxTitle" type="Label" parent="NokiaLCDViewport/LCDScreen/LCDPad/LCDVBox/PhoneUploadsPage/SmsHeaderRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.06, 0.12, 0.04, 1)
+theme_override_fonts/font = SubResource("SystemFont_nokia")
+theme_override_font_sizes/font_size = 24
+text = "[SMS] UPLOADS"
+
+[node name="SmsIndexLbl" type="Label" parent="NokiaLCDViewport/LCDScreen/LCDPad/LCDVBox/PhoneUploadsPage/SmsHeaderRow"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.06, 0.12, 0.04, 1)
+theme_override_fonts/font = SubResource("SystemFont_nokia")
+theme_override_font_sizes/font_size = 22
+text = "0/0"
+horizontal_alignment = 2
+
+[node name="SmsMetaLbl" type="Label" parent="NokiaLCDViewport/LCDScreen/LCDPad/LCDVBox/PhoneUploadsPage"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.09, 0.17, 0.06, 1)
+theme_override_fonts/font = SubResource("SystemFont_nokia")
+theme_override_font_sizes/font_size = 20
+text = "FROM: LIVE-TRANSLATE"
+
+[node name="SmsSubjLbl" type="Label" parent="NokiaLCDViewport/LCDScreen/LCDPad/LCDVBox/PhoneUploadsPage"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.05, 0.10, 0.03, 1)
+theme_override_fonts/font = SubResource("SystemFont_nokia")
+theme_override_font_sizes/font_size = 23
+text = "INBOX EMPTY"
+autowrap_mode = 2
+
+[node name="SmsDiv" type="ColorRect" parent="NokiaLCDViewport/LCDScreen/LCDPad/LCDVBox/PhoneUploadsPage"]
+custom_minimum_size = Vector2(0, 3)
+layout_mode = 2
+color = Color(0.09, 0.16, 0.06, 0.85)
+
+[node name="SmsBodyText" type="RichTextLabel" parent="NokiaLCDViewport/LCDScreen/LCDPad/LCDVBox/PhoneUploadsPage"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.04, 0.09, 0.02, 1)
+theme_override_fonts/normal_font = SubResource("SystemFont_nokia")
+theme_override_font_sizes/normal_font_size = 30
+text = "No scans yet. Open [1] LIVE TRANSLATE and scan a letter."
+
+[node name="SmsNavLbl" type="Label" parent="NokiaLCDViewport/LCDScreen/LCDPad/LCDVBox/PhoneUploadsPage"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.06, 0.12, 0.04, 1)
+theme_override_fonts/font = SubResource("SystemFont_nokia")
+theme_override_font_sizes/font_size = 19
+text = "◀ [Q/◄]  MENU [ESC]  [E/►] ▶"
+horizontal_alignment = 1
+
+[node name="DuskAlertBox" type="VBoxContainer" parent="."]
+visible = false
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -260.0
+offset_top = 18.0
+offset_right = 260.0
+offset_bottom = 96.0
+grow_horizontal = 2
+mouse_filter = 2
+theme_override_constants/separation = 2
+alignment = 1
+
+[node name="DuskAlertTitle" type="Label" parent="DuskAlertBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.24, 0.18, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.95)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 22
+text = "THE SUN IS SETTING  —  GET INSIDE"
+horizontal_alignment = 1
+
+[node name="DuskTimerLabel" type="Label" parent="DuskAlertBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.86, 0.72, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.95)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 28
+text = "01:00"
+horizontal_alignment = 1
+
+[node name="PromptLabel" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -140.0
+offset_top = 26.0
+offset_right = 140.0
+offset_bottom = 52.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0.98, 0.96, 0.88, 0.88)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.88)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_font_sizes/font_size = 15
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StatusLabel" type="Label" parent="."]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -460.0
+offset_top = -98.0
+offset_right = 460.0
+offset_bottom = -52.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_colors/font_color = Color(1, 0.95, 0.8, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.9)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 20
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TopBar" type="HBoxContainer" parent="."]
+anchors_preset = 10
+anchor_right = 1.0
+offset_left = 22.0
+offset_top = 16.0
+offset_right = -22.0
+offset_bottom = 70.0
+grow_horizontal = 2
+mouse_filter = 2
+
+[node name="LeftInfo" type="VBoxContainer" parent="TopBar"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 2
+
+[node name="NotesCounter" type="Label" parent="TopBar/LeftInfo"]
+layout_mode = 2
+theme_override_colors/font_color = Color(1, 0.98, 0.92, 0.92)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.78)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 18
+text = "NOTES FOUND: 0 / 6"
+
+[node name="InventoryLabel" type="Label" parent="TopBar/LeftInfo"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.86, 0.48, 0.94)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.82)
+theme_override_constants/shadow_offset_x = 2
+theme_override_constants/shadow_offset_y = 2
+theme_override_font_sizes/font_size = 15
+text = ""
+
+[node name="NoteOverlay" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.03, 0.04, 0.06, 0.58)
+
+[node name="NotePanel" type="PanelContainer" parent="NoteOverlay"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -325.0
+offset_top = -205.0
+offset_right = 325.0
+offset_bottom = 205.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_note")
+
+[node name="Margin" type="MarginContainer" parent="NoteOverlay/NotePanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 34
+theme_override_constants/margin_top = 26
+theme_override_constants/margin_right = 34
+theme_override_constants/margin_bottom = 24
+
+[node name="VBox" type="VBoxContainer" parent="NoteOverlay/NotePanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="NoteOverlay/NotePanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.16, 0.12, 0.08, 1)
+theme_override_fonts/font = SubResource("SystemFont_cjk")
+theme_override_font_sizes/font_size = 23
+text = "NOTE TITLE"
+
+[node name="DateLabel" type="Label" parent="NoteOverlay/NotePanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.36, 0.25, 1)
+theme_override_font_sizes/font_size = 15
+text = "August 14, 1999"
+
+[node name="Sep" type="HSeparator" parent="NoteOverlay/NotePanel/Margin/VBox"]
+layout_mode = 2
+
+[node name="BodyText" type="RichTextLabel" parent="NoteOverlay/NotePanel/Margin/VBox"]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/default_color = Color(0.14, 0.11, 0.08, 1)
+theme_override_fonts/normal_font = SubResource("SystemFont_cjk")
+theme_override_font_sizes/normal_font_size = 20
+text = "Body text..."
+
+[node name="HintLabel" type="Label" parent="NoteOverlay/NotePanel/Margin/VBox"]
+visible = false
+layout_mode = 2
+theme_override_colors/font_color = Color(0.68, 0.20, 0.14, 1)
+theme_override_font_sizes/font_size = 14
+text = ""
+autowrap_mode = 2
+
+[node name="CloseButton" type="Button" parent="NoteOverlay/NotePanel/Margin/VBox"]
+custom_minimum_size = Vector2(210, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_colors/font_color = Color(0.98, 0.96, 0.9, 1)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "PUT DOWN NOTE"
+
+[node name="PadlockOverlay" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.02, 0.02, 0.03, 0.72)
+
+[node name="PadlockPanel" type="PanelContainer" parent="PadlockOverlay"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -260.0
+offset_top = -185.0
+offset_right = 260.0
+offset_bottom = 185.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_padlock")
+
+[node name="Margin" type="MarginContainer" parent="PadlockOverlay/PadlockPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 22
+
+[node name="VBox" type="VBoxContainer" parent="PadlockOverlay/PadlockPanel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="PadTitle" type="Label" parent="PadlockOverlay/PadlockPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.84, 0.48, 1)
+theme_override_font_sizes/font_size = 21
+text = "ROOM 406 — PADLOCK"
+horizontal_alignment = 1
+
+[node name="PadHint" type="Label" parent="PadlockOverlay/PadlockPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.74, 0.66, 0.9)
+theme_override_font_sizes/font_size = 14
+text = "Dial 3-digit combination"
+horizontal_alignment = 1
+
+[node name="DialsRow" type="HBoxContainer" parent="PadlockOverlay/PadlockPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 18
+alignment = 1
+
+[node name="PadError" type="Label" parent="PadlockOverlay/PadlockPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.40, 0.34, 1)
+theme_override_font_sizes/font_size = 15
+text = ""
+horizontal_alignment = 1
+
+[node name="BtnRow" type="HBoxContainer" parent="PadlockOverlay/PadlockPanel/Margin/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="UnlockBtn" type="Button" parent="PadlockOverlay/PadlockPanel/Margin/VBox/BtnRow"]
+custom_minimum_size = Vector2(160, 40)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.96, 0.9, 1)
+theme_override_font_sizes/font_size = 17
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "UNLOCK"
+
+[node name="CancelBtn" type="Button" parent="PadlockOverlay/PadlockPanel/Margin/VBox/BtnRow"]
+custom_minimum_size = Vector2(140, 40)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.86, 0.80, 1)
+theme_override_font_sizes/font_size = 16
+theme_override_styles/normal = SubResource("StyleBoxFlat_btn")
+text = "BACK"
