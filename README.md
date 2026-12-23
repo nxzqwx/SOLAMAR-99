@@ -1,6 +1,6 @@
-# Solamar '99
+# SOLAMAR '99
 
-A melancholic PS1/Dreamcast-style coastal walking simulator, crafted in Blender and Godot. This is the first game of the Solamar '99 anthology.
+A melancholic PS1/Dreamcast-style coastal walking simulator, crafted in Blender and Godot. This is the first game of the SOLAMAR '99 anthology.
 
 ## Details
 - **Engine:** Godot 4.7 (GL Compatibility renderer)
@@ -24,6 +24,6 @@ A melancholic PS1/Dreamcast-style coastal walking simulator, crafted in Blender 
 Compiled builds (`.exe`, `.pck`) and the `.godot/` cache are not included in the repo.
 
 ## Series
-Sequel: [Solamar: Verdun Viaggio](https://github.com/nxzqwx/solamar-verdun-viaggio).
+Sequel: [SOLAMAR: Verdun Viaggio](https://github.com/nxzqwx/SOLAMAR-Verdun-Viaggio).
 
-[Solamar: Cate Biani](https://github.com/nxzqwx/solamar-cate-biani) is only a tech demo, not a sequel.
+[SOLAMAR: Cate Biani](https://github.com/nxzqwx/SOLAMAR-Cate-Biani) is only a tech demo, not a sequel.
